@@ -1,0 +1,31 @@
+{
+  "name": "air-aware",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIR AWARE — 3D Real-Time Air Quality, Health & City Intelligence Platform",
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/start.mjs",
+    "dev:api": "npm run dev --workspace=@air-aware/api",
+    "dev:web": "npm run dev --workspace=@air-aware/web",
+    "build": "npm run build --workspace=@air-aware/shared && npm run build --workspace=@air-aware/api && npm run build --workspace=@air-aware/web",
+    "test": "npm run test --workspace=@air-aware/shared && npm run test --workspace=@air-aware/api",
+    "test:unit": "npm run test --workspace=@air-aware/shared",
+    "test:integration": "npm run test --workspace=@air-aware/api",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "lint": "npm run lint --workspace=@air-aware/web && npm run typecheck --workspace=@air-aware/api",
+    "typecheck": "npm run typecheck --workspace=@air-aware/shared && npm run typecheck --workspace=@air-aware/api && npm run typecheck --workspace=@air-aware/web"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
